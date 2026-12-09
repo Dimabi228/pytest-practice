@@ -1,0 +1,15 @@
+ОШИБКА 1: ИЗМЕНЕНА ГРАНИЦА >= 1000 → > 1000
+PS C:\Users\dimab\OneDrive\Desktop\pytest_project> python -m pytest -q --tb=line
+.F................                                                       [100%]
+E   AssertionError: assert 100 == 0
++  where 100 = calculate_delivery([{'name': 'Товар', 'price': 1000, 'quantity': 1}], 'city', 'regular')
+FAILED test_main.py::test_city_free_delivery_boundary[at-threshold] - Asserti...
+1 failed, 17 passed in 0.05s
+
+ОШИБКА 2: VIP-СКИДКА 50 → 100
+PS C:\Users\dimab\OneDrive\Desktop\pytest_project> python -m pytest -q --tb=line
+......F...........                                                       [100%]
+E   AssertionError: assert 100 == 150
++  where 100 = calculate_delivery([{'name': 'Товар', 'price': 500, 'quantity': 1}], 'suburb', 'vip')
+FAILED test_main.py::test_vip_discount_for_order_from_500 - AssertionError: a...
+1 failed, 17 passed in 0.08s
