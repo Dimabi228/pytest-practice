@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ShopLib/ShopLib.csproj" />
+  <Project Path="ShopNUnit/ShopNUnit.csproj" />
+  <Project Path="ShopXUnit/ShopXUnit.csproj" />
+</Solution>
