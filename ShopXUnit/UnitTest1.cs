@@ -64,4 +64,16 @@ public class Tests
     [Fact] public void MaxWin_TieChoosesFirst() => Assert.Equal(0, Logic.MaxWin(new[] { new Measurement("A", 3), new Measurement("A", 1), new Measurement("A", 3) }, 2));
     [Fact] public void MaxWin_NoFullWindowReturnsMinusOne() => Assert.Equal(-1, Logic.MaxWin(Data(), 6));
     [Fact] public void MaxWin_InvalidKThrows() => Assert.Throws<ArgumentOutOfRangeException>(() => Logic.MaxWin(Data(), -1));
+
+    [Fact] public void Tot_NegativeThresholdThrows() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => Logic.Tot(Data(), -1));
+
+    [Fact] public void Tot_InvalidMeasurementThrows() =>
+        Assert.Throws<ArgumentException>(() => Logic.Tot(new[] { new Measurement("A", 1001) }, 1));
+
+    [Fact] public void Win_NegativeKThrows() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => Logic.Win(Data(), -1));
+
+    [Fact] public void Win_NullMeasurementThrows() =>
+        Assert.Throws<ArgumentException>(() => Logic.Win(new Measurement[] { new("A", 1), null! }, 1));
 }
